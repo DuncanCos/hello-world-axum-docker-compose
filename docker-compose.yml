@@ -1,0 +1,19 @@
+version: "3.8"
+services:
+  app:
+    build:
+      context: .
+    ports:
+      - "8080:8080"
+    environment:
+      - RUST_LOG=info
+      - PORT=8080
+    # Pour recharger automatiquement en dev, vous pouvez monter le volume :
+    # volumes:
+    #   - ./:/usr/src/app
+    #   - cargo_registry:/usr/local/cargo/registry
+    #   - cargo_target:/usr/src/app/target
+
+volumes:
+  cargo_registry:
+  cargo_target:
